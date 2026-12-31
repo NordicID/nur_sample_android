@@ -1,23 +1,48 @@
 # Creating new Android Studio project  
 Step by step instruction to build "Hello world" type of Android studio project with libraries needed.  
-* **NurApi.jar** Java library for RFID and transport operations.  
-* **NurApiAndroid.aar** for Android and device specific operations like Barcode reading, BLE connectivity, battery status, I/O events etc.  
-* **NurApiSmartPair.aar** (*optional*) for easy connection into nearest reader.  
-* **TDTLib.jar** (*optional*) library for dealing with GS1 coded tags  
-### Create new project  
-1. Open Android Studio and create a new project with "Empty activity". SDK version must be 21 or higher.  
-2. Copy **NurApi.jar** and **TDTLib.jar** in to `app/libs` folder)  
-   Alternatively,   copy NurApi and TDTLib folders from this sample into your project root and set following rows in to the dependecies of `app/build.gradle` file
-   `implementation files('../NurApi/NurApi.jar')`    
-   `implementation files('../TDTLib/TDTLib.jar')` 
+* **nurapi** Java library for RFID and transport operations.  
+* **nurapi-android** for Android and device specific operations like BLE and USB connectivity. Brings **nurapi** with it.  
+* **nursmartpair** (*optional*) for easy connection into nearest reader.  
+* **nurupdate** (*optional*) for updating the firmware of the reader.  
+* **tdt** (*optional*) library for dealing with GS1 coded tags  
 
-3. Add **NurApiAndroid.aar** and other *aar files in to your project as module. (New.. Module --> Import .JAR/.AAR Package --> Browse to location of ***.aar** file  
-4. Select the project view  
-5. Right-click the project and select "Open Module Settings"  
-6. From left pane, select your app from "Modules"  
-7. Select "Dependencies" tab  
-8. Add dependencies by clicking + from the left side of pane.  
-9. Choose "3. Module dependency" and select ***.aar** file from list. -->OK to close project window  
+The libraries are in the Maven repository of [nur_sdk](https://github.com/NordicID/nur_sdk/tree/master/java). Gradle downloads them, so there are no files to copy.  
+### Create new project  
+1. Open Android Studio and create a new project with "Empty Views Activity" and language Java. SDK version must be 21 or higher.  
+2. Add the Nordic ID Maven repository to `settings.gradle`. No login is needed.  
+````
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://raw.githubusercontent.com/NordicID/nur_sdk/master/java/maven'
+            content { includeGroup 'com.nordicid' }
+        }
+    }
+}
+````
+3. Add the libraries to `app/build.gradle`  
+````
+dependencies {
+    implementation 'com.nordicid:nurapi-android:3.0.0'
+
+    // Optional
+    implementation 'com.nordicid:nursmartpair:1.1.0'
+    implementation 'com.nordicid:tdt:2.0.0'
+    implementation 'com.nordicid:nurupdate:2.0.0'
+    implementation 'no.nordicsemi.android:dfu:2.5.0' // always needed with nurupdate
+}
+````
+4. If you added **nurupdate**, add these permissions to `app/src/main/AndroidManifest.xml`. The firmware update of older accessories runs in a foreground service. The libraries do not add these permissions for you.  
+````
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    ...
+</manifest>
+````
+5. Sync the project with Gradle files  
 ### Modify activity  
 1. Open text view of activity_main.xml  
 2. Add row: "android:id="@+id/id_hello_nur" after <TextView row  
@@ -38,11 +63,11 @@ public class MainActivity extends AppCompatActivity {
 } } ````  
   
 # Using the API in your application   
-The API has actually two parts - The NurApi that is same for all Java applications and on top of that is the NurApiAndroid that has some extensions such as battery information and barcode scanning.  
+The API has actually two parts - The NurApi that is same for all Java applications and on top of that is the NurApiAndroid that connects to the reader on Android. The accessory extension of NurApi has features such as battery information and barcode scanning.  
   
 In your app declare the API instance and the accessory extension. The latter takes the API as its parameter:  
 ````  
 private NurApi mApi = new NurApi();  
-private NurAccessoryExtension mExtension = new NurAccessoryExtension(mApi);  
+private AccessoryExtension mExtension = new AccessoryExtension(mApi);  
 ````  
 Next: [Event listener](2_EventListener.md) Add event listener for receiving events from NurApi.

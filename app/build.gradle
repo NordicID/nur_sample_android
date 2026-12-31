@@ -33,16 +33,16 @@ android {
 }
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    // Nordic ID libraries, from the nur_sdk Maven repository (see the build.gradle of the project)
+    implementation 'com.nordicid:nurapi-android:3.0.0' // Reader connections (BLE, USB, TCP/IP). Brings NurApi with it
+    implementation 'com.nordicid:nurupdate:2.0.0'      // Firmware update screen. Brings NiduLib with it
+    implementation 'com.nordicid:nursmartpair:1.1.0'   // Connect to the nearest reader
+    implementation 'com.nordicid:tdt:2.0.0'            // Decode GS1 coded tags
+
+    // Needed by nurupdate, which does not bring it
+    implementation 'no.nordicsemi.android:dfu:2.5.0'
+
     implementation 'androidx.appcompat:appcompat:1.0.0'
-    implementation 'no.nordicsemi.android.support.v18:scanner:1.4.0'
-    implementation 'no.nordicsemi.android:dfu:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:1.1.2'
-    implementation project(':NurApiAndroid')
-    implementation project(':NurDeviceUpdate')
-    implementation project(':NurSmartPair')
-    implementation files('../nurapi/NurApi.jar')
-    implementation files('../TDTLib/TDTLib.jar')
-    implementation files('../NiduLib/NiduLib.jar')
     implementation 'com.google.android.material:material:1.0.0'
 }

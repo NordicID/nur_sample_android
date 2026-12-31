@@ -17,13 +17,12 @@ import android.widget.Toast;
 
 import com.nordicid.nurapi.BleScanner;
 
-import com.nordicid.nuraccessory.*;
 import com.nordicid.nurapi.*;
 
 import java.util.ArrayList;
 
-import nordicid.com.nurupdate.NurDeviceUpdate;
-import nordicid.com.nurupdate.NurUpdateParams;
+import com.nordicid.nurupdate.NurDeviceUpdate;
+import com.nordicid.nurupdate.NurUpdateParams;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -110,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
         mNurApi = new NurApi();
 
         //Accessory extension contains device specific API like barcode read, beep etc..
-        //This included in NurApi.jar
+        //This is included in the nurapi library
         mAccExt = new AccessoryExtension(mNurApi);
 
         // In this activity, we use mNurApiListener for receiving events
@@ -132,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
     {
         try {
             Log.d(TAG, "showNurUpdateUI()");
-            Intent startIntent = new Intent(this, Class.forName ("nordicid.com.nurupdate.NurDeviceUpdate"));
+            Intent startIntent = new Intent(this, NurDeviceUpdate.class);
             startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(startIntent);
             return true;
