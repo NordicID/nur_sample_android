@@ -1,7 +1,9 @@
 package example.nordicid.com.nursampleandroid;
 
-import android.app.Activity;
 import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -11,7 +13,7 @@ import com.nordicid.nurapi.*;
 /**
  * Barcode activity is used by devices equipped with accessories and Imager
  */
-public class Barcode extends Activity {
+public class Barcode extends AppCompatActivity {
 
     public static final String TAG = "NUR_SAMPLE";
 
@@ -24,6 +26,7 @@ public class Barcode extends Activity {
 
     private String mUiResultText;
     private String mUiStatusText;
+    private Badge mUiStatusBadge;
 
     //Long or Short length of toast text to be shown in UI once
     private String mToastLong;
@@ -51,9 +54,9 @@ public class Barcode extends Activity {
         mResultTextView = (TextView)findViewById(R.id.text_result);
         mStatusTextView = (TextView)findViewById(R.id.text_status);
 
-        mUiResultText = "result";
-        mUiStatusText = "Waiting trigger...";
-        mToastLong="Welcome to Barcode scan sample";
+        mUiResultText = getString(R.string.empty_value);
+        setStatus(Badge.NEUTRAL, getString(R.string.barcode_status));
+        mToastLong="";
         mToastShort="";
         showOnUI();
 
@@ -69,7 +72,7 @@ public class Barcode extends Activity {
             @Override
             public void run() {
                 mResultTextView.setText(mUiResultText);
-                mStatusTextView.setText(mUiStatusText);
+                mUiStatusBadge.show(mStatusTextView, mUiStatusText);
 
                 //Show Toast if any
                 if(mToastLong.length()>0)
@@ -88,6 +91,14 @@ public class Barcode extends Activity {
     }
 
     /**
+     * Set status to be shown. Call showOnUI() after this.
+     */
+    private void setStatus(Badge badge, String text) {
+        mUiStatusBadge = badge;
+        mUiStatusText = text;
+    }
+
+    /**
      * Barcode result handling
      */
     private AccBarcodeResultListener mBarcodeResult = new AccBarcodeResultListener() {
@@ -95,28 +106,28 @@ public class Barcode extends Activity {
         public void onBarcodeResult(AccBarcodeResult accBarcodeResult) {
             Log.i(TAG, "BarcodeResult " + accBarcodeResult.strBarcode + " Status = " + accBarcodeResult.status);
             if (accBarcodeResult.status == NurApiErrors.NO_TAG) {
-                mUiStatusText="No barcode found";
+                setStatus(Badge.WARNING, getString(R.string.barcode_not_found));
                 Beeper.beep(Beeper.FAIL);
                 mScanning=false;
             }
             else if (accBarcodeResult.status == NurApiErrors.NOT_READY) {
-                mUiStatusText = "Cancelled";
+                setStatus(Badge.NEUTRAL, getString(R.string.barcode_cancelled));
             }
             else if (accBarcodeResult.status == NurApiErrors.HW_MISMATCH) {
                 //This reader does'nt support imager.
-                mUiStatusText = "No hardware found";
+                setStatus(Badge.DANGER, getString(R.string.barcode_no_hardware));
                 Beeper.beep(Beeper.FAIL);
                 mScanning=false;
             }
             else if (accBarcodeResult.status != NurApiErrors.NUR_SUCCESS) {
-                mUiStatusText = "Error: " + accBarcodeResult.status;
+                setStatus(Badge.DANGER, getString(R.string.barcode_error, accBarcodeResult.status));
                 Beeper.beep(Beeper.FAIL);
                 mScanning=false;
             }
             else {
                 //Barcode scan success. Show result on the screen.
                 mUiResultText = accBarcodeResult.strBarcode;
-                mUiStatusText = "Waiting trigger...";
+                setStatus(Badge.NEUTRAL, getString(R.string.barcode_status));
                 Beeper.beep(Beeper.BEEP_100MS); //Beep on phone
 
                 try {
@@ -162,7 +173,7 @@ public class Barcode extends Activity {
                 else {
                     mAiming = true;
                     mAccExt.imagerAIM(mAiming);
-                    mUiStatusText = "Aiming...";
+                    setStatus(Badge.INFO, getString(R.string.barcode_aiming));
                 }
             } else if (event.source == 100 && event.direction == 0) {
                 if(mScanning)
@@ -174,7 +185,7 @@ public class Barcode extends Activity {
                 mAiming = false;
                 mAccExt.imagerAIM(mAiming);
                 mAccExt.readBarcodeAsync(5000); //5 sec timeout
-                mUiStatusText = "Scanning barcode...";
+                setStatus(Badge.INFO, getString(R.string.barcode_scanning));
                 mScanning = true;
             }
             else if(event.source == 101)
@@ -193,7 +204,7 @@ public class Barcode extends Activity {
         catch (Exception ex)
         {
             //Show error on status field
-            mUiStatusText = ex.getMessage();
+            setStatus(Badge.DANGER, ex.getMessage());
         }
 
         showOnUI();

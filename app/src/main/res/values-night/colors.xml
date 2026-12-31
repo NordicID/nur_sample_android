@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of the Brady design system, dark theme -->
+<resources>
+    <color name="brady_navy">#7AA0E8</color>
+    <color name="brady_navy_tint">#1B2A47</color>
+    <color name="header_bg">#061338</color>
+    <color name="surface">#14171F</color>
+    <color name="surface_soft">#1D2230</color>
+    <color name="page_bg">#0A0C12</color>
+    <color name="border_subtle">#262B39</color>
+    <color name="fg_primary">#E7E9F0</color>
+    <color name="fg_secondary">#A8ADBE</color>
+    <color name="fg_disabled">#3E4252</color>
+    <color name="brand_on_primary">#0A0C12</color>
+    <color name="code_bg">#1D2230</color>
+    <color name="danger">#EF4444</color>
+    <color name="success_soft_bg">#0F2A1F</color>
+    <color name="success_soft_fg">#6EE7B7</color>
+    <color name="success_soft_bd">#1F4D3A</color>
+    <color name="warning_soft_bg">#2A1F0A</color>
+    <color name="warning_soft_fg">#FBBF24</color>
+    <color name="warning_soft_bd">#54401A</color>
+    <color name="danger_soft_bg">#2A1216</color>
+    <color name="danger_soft_fg">#FCA5A5</color>
+    <color name="danger_soft_bd">#5A2329</color>
+    <color name="info_soft_bg">#102036</color>
+    <color name="info_soft_fg">#93C5FD</color>
+    <color name="info_soft_bd">#1E3A5F</color>
+</resources>

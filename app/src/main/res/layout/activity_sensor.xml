@@ -1,227 +1,266 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/sensor_layout"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical" >
-
-    <TextView
-        android:id="@+id/sensor_txt"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="1dp"
-        android:layout_marginTop="20dp"
-        android:background="@android:color/black"
-        android:gravity="center"
-        android:text="@string/sensor_hdr"
-        android:textAlignment="center"
-        android:textColor="@android:color/holo_green_light"
-        android:textSize="30sp" />
-
-    <include
-        layout="@layout/sensorlist"
-        android:layout_width="match_parent"
-        android:layout_height="100dp" />
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:id="@+id/layoutModeCheckboxes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true">
+        style="@style/Page">
 
-    <CheckBox
-        android:id="@+id/checkBoxModeGpio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Mode Gpio" />
-    <CheckBox
-        android:id="@+id/checkBoxModeStream"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Mode Stream" />
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/sensor_range" />
+
+            <LinearLayout
+                style="@style/CardBody">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/textViewRange"
+                        style="@style/Text.Big"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/sensor_range_zero" />
+
+                    <Button
+                        android:id="@+id/buttonReadRange"
+                        style="@style/Button.Outline"
+                        android:layout_width="wrap_content"
+                        android:text="@string/sensor_read_range" />
+
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressBarRange"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:progressDrawable="@drawable/range_bar" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/sensor_source" />
+
+            <LinearLayout
+                style="@style/CardBody">
+
+                <Spinner
+                    android:id="@+id/sensors_spinner"
+                    style="@style/Widget.AppCompat.Spinner.Underlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
+
+                <TextView
+                    android:id="@+id/text_sensor_features"
+                    style="@style/Text.Help"
+                    tools:text="Features: StreamValue" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <CheckBox
+                        android:id="@+id/checkBoxModeGpio"
+                        style="@style/Check"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/sensor_mode_gpio" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxModeStream"
+                        style="@style/Check"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/sensor_mode_stream" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/buttonApplyMode"
+                    style="@style/Button"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/sensor_apply_mode" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/sensor_filter" />
+
+            <LinearLayout
+                style="@style/CardBody">
+
+                <CheckBox
+                    android:id="@+id/checkBoxFilterRange"
+                    style="@style/Check"
+                    android:text="@string/sensor_filter_range" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Help"
+                            android:labelFor="@+id/editTextRangeLo"
+                            android:text="@string/sensor_low" />
+
+                        <EditText
+                            android:id="@+id/editTextRangeLo"
+                            style="@style/Input"
+                            android:layout_marginTop="4dp"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:text="0" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginLeft="8dp">
+
+                        <TextView
+                            style="@style/Text.Help"
+                            android:labelFor="@+id/editTextRangeHi"
+                            android:text="@string/sensor_high" />
+
+                        <EditText
+                            android:id="@+id/editTextRangeHi"
+                            style="@style/Input"
+                            android:layout_marginTop="4dp"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:text="0" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/checkBoxFilterTime"
+                    style="@style/Check"
+                    android:text="@string/sensor_filter_time" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Help"
+                            android:labelFor="@+id/editTextTimeLo"
+                            android:text="@string/sensor_low" />
+
+                        <EditText
+                            android:id="@+id/editTextTimeLo"
+                            style="@style/Input"
+                            android:layout_marginTop="4dp"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:text="0" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginLeft="8dp">
+
+                        <TextView
+                            style="@style/Text.Help"
+                            android:labelFor="@+id/editTextTimeHi"
+                            android:text="@string/sensor_high" />
+
+                        <EditText
+                            android:id="@+id/editTextTimeHi"
+                            style="@style/Input"
+                            android:layout_marginTop="4dp"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:text="0" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/buttonApplyFilter"
+                    style="@style/Button"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/sensor_apply_filter" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/sensor_log" />
+
+            <LinearLayout
+                style="@style/CardBody">
+
+                <TextView
+                    android:id="@+id/text_log"
+                    style="@style/Text.Mono"
+                    android:background="@drawable/log"
+                    android:minHeight="60dp"
+                    android:padding="12dp"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/buttonClearLog"
+                    style="@style/Button.Secondary"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/sensor_clear_log" />
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 
-    <Button
-        android:id="@+id/buttonApplyMode"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Apply Mode" />
-
-    <LinearLayout
-        android:id="@+id/layoutFiltersRange"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true">
-
-        <CheckBox
-            android:id="@+id/checkBoxFilterRange"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.3"
-            android:text="Range (mm) filter" />
-
-        <TextView
-            android:id="@+id/textView14"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:gravity="right"
-            android:text="Lo" />
-
-        <EditText
-            android:id="@+id/editTextRangeLo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:maxLength="4"
-            android:inputType="number"
-            android:ems="10"
-            android:text="0" />
-
-        <TextView
-            android:id="@+id/textView15"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:gravity="right"
-            android:text="Hi" />
-
-        <EditText
-            android:id="@+id/editTextRangeHi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:maxLength="4"
-            android:ems="10"
-            android:inputType="number"
-            android:text="0" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/layoutFilterTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true">
-
-        <CheckBox
-            android:id="@+id/checkBoxFilterTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.3"
-            android:text="Time (ms) filter" />
-
-        <TextView
-            android:id="@+id/textViewLoTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:gravity="right"
-            android:text="Lo" />
-
-        <EditText
-            android:id="@+id/editTextTimeLo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:maxLength="4"
-            android:inputType="number"
-            android:ems="10"
-            android:text="0" />
-
-        <TextView
-            android:id="@+id/textViewTimeHi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:gravity="right"
-            android:text="Hi" />
-
-        <EditText
-            android:id="@+id/editTextTimeHi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="2"
-            android:maxLength="4"
-            android:ems="10"
-            android:inputType="number"
-            android:text="0" />
-
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/buttonApplyFilter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Apply Filter" />
-
-    <LinearLayout
-        android:id="@+id/layoutRangeData"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true">
-
-        <TextView
-            android:id="@+id/textViewRangeHdr"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textColor="#000"
-            android:textSize="16dp"
-            android:text="Range:" />
-
-        <TextView
-            android:id="@+id/textViewRange"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textColor="#070"
-            android:textSize="16dp"
-            android:text="0 mm" />
-        <Button
-            android:id="@+id/buttonReadRange"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Read range" />
-
-    </LinearLayout>
-
-    <ProgressBar
-        android:id="@+id/progressBarRange"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <TextView
-        android:id="@+id/textViewIOEvent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#000"
-        android:text="Logger (tap to clear)" />
-
-    <EditText
-        android:id="@+id/editIOEvent"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:inputType="none"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true"
-        android:background="#000000"
-        android:enabled="true"
-        android:textColor="#ffffff"
-        android:textIsSelectable="false"
-        android:textSize="10dp"
-        android:textStyle="normal"
-        android:focusableInTouchMode="false"
-         />
-
-</LinearLayout>
-
+</ScrollView>

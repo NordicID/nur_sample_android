@@ -1,16 +1,18 @@
 package example.nordicid.com.nursampleandroid;
 import android.Manifest;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -37,7 +39,14 @@ public class MainActivity extends AppCompatActivity {
     private boolean mIsConnected;
 
     private Button mConnectButton;
+    private TextView mReaderNameTextView;
     private TextView mConnectionStatusTextView;
+
+    //These can be used only when reader is connected
+    private static final int[] READER_VIEWS = {
+            R.id.button_inventory, R.id.button_trace, R.id.button_write, R.id.button_barcode, R.id.button_sensors,
+            R.id.button_update_local, R.id.button_update_server
+    };
 
     public static NurApi GetNurApi() {return mNurApi;}
     public static AccessoryExtension GetAccessoryExtensionApi() {return mAccExt;}
@@ -47,8 +56,9 @@ public class MainActivity extends AppCompatActivity {
     public static boolean IsAccessorySupported() {return mIsAccessorySupported;}
 
     //These values will be shown in the UI
+    private String mUiReaderName;
     private String mUiConnStatusText;
-    private int mUiConnStatusTextColor;
+    private Badge mUiConnStatusBadge;
     private String mUiConnButtonText;
 
     @Override
@@ -92,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        setTitle(R.string.main_title);
 
         //This app uses portrait orientation only
         this.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT );
@@ -116,12 +127,10 @@ public class MainActivity extends AppCompatActivity {
         mNurApi.setListener(mNurApiListener);
 
         mConnectButton = (Button)findViewById(R.id.button_connect);
+        mReaderNameTextView = (TextView)findViewById(R.id.text_reader_name);
         mConnectionStatusTextView = (TextView)findViewById((R.id.text_conn_status));
 
-        mUiConnStatusText = "Disconnected!";
-        mUiConnStatusTextColor = Color.RED;
-        mUiConnButtonText = "CONNECT";
-        showOnUI();
+        showConnecting();
     }
 
     static boolean mShowingSmartPair = false;
@@ -167,9 +176,17 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
-                mConnectionStatusTextView.setText(mUiConnStatusText);
-                mConnectionStatusTextView.setTextColor(mUiConnStatusTextColor);
+                mReaderNameTextView.setText(mUiReaderName);
+                mUiConnStatusBadge.show(mConnectionStatusTextView, mUiConnStatusText);
                 mConnectButton.setText(mUiConnButtonText);
+
+                for (int id : READER_VIEWS) {
+                    View view = findViewById(id);
+                    view.setEnabled(mIsConnected);
+                    view.setAlpha(mIsConnected ? 1f : 0.4f);
+                }
+                //Only device with accessory can be powered off by command
+                findViewById(R.id.button_shutdown).setEnabled(mIsConnected && mIsAccessorySupported);
             }
         });
     }
@@ -236,25 +253,26 @@ public class MainActivity extends AppCompatActivity {
                     //Yes. Accessories supported
                     mIsAccessorySupported=true;
                     //Let's take name of device from Accessory api
-                    mUiConnStatusText = "Connected to " + mAccExt.getConfig().name;
+                    mUiReaderName = mAccExt.getConfig().name;
                 }
                 else {
                     //Accessories not supported. Probably fixed reader.
                     mIsAccessorySupported=false;
                     NurRespReaderInfo ri = mNurApi.getReaderInfo();
-                    mUiConnStatusText = "Connected to " + ri.name;
+                    mUiReaderName = ri.name;
                 }
             }
             catch (Exception ex) {
-                mUiConnStatusText = ex.getMessage();
+                mUiReaderName = ex.getMessage();
             }
 
             mIsConnected  = true;
             Log.i(TAG, "Connected!");
             Beeper.beep(Beeper.BEEP_100MS);
 
-            mUiConnStatusTextColor = Color.GREEN;
-            mUiConnButtonText = "DISCONNECT";
+            mUiConnStatusText = getString(R.string.connected);
+            mUiConnStatusBadge = Badge.SUCCESS;
+            mUiConnButtonText = getString(R.string.disconnect);
             showOnUI();
         }
         @Override
@@ -468,24 +486,24 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Handle power off click.
+     * Handle shutdown click.
      * Sends PowerOff command to reader.
      * @param v View parameter as passed from the system when the button is clicked.
      */
-    public void onPowerOffClick(View v)
+    public void onShutdownClick(View v)
     {
         try {
             if (mNurApi.isConnected()) {
 
-                if(IsAccessorySupported()) { //Only device with accessory can be power off by command
+                if(IsAccessorySupported()) { //Only device with accessory can be powered off by command
                     mAccExt.powerDown(); //Power off device
-                    Toast.makeText(MainActivity.this, "Device Power OFF!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, R.string.shutting_down, Toast.LENGTH_LONG).show();
                 }
-                else Toast.makeText(MainActivity.this, "PowerOff not supported!", Toast.LENGTH_LONG).show();
+                else Toast.makeText(MainActivity.this, R.string.shutdown_not_supported, Toast.LENGTH_LONG).show();
             }
             else
             {
-                Toast.makeText(MainActivity.this, "Reader not connected!", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, R.string.not_connected, Toast.LENGTH_LONG).show();
             }
         }
         catch(Exception ex)
@@ -518,13 +536,15 @@ public class MainActivity extends AppCompatActivity {
     void showConnecting()
     {
         if (hAcTr != null) {
-            mUiConnStatusText = "Connecting to " + hAcTr.getAddress();
-            mUiConnStatusTextColor = Color.YELLOW;
+            mUiReaderName = hAcTr.getAddress();
+            mUiConnStatusText = getString(R.string.connecting);
+            mUiConnStatusBadge = Badge.WARNING;
         } else {
-            mUiConnStatusText = "Disconnected";
-            mUiConnStatusTextColor = Color.RED;
-            mUiConnButtonText = "CONNECT";
+            mUiReaderName = getString(R.string.no_reader);
+            mUiConnStatusText = getString(R.string.disconnected);
+            mUiConnStatusBadge = Badge.DANGER;
         }
+        mUiConnButtonText = getString(R.string.connect);
         showOnUI();
     }
 
@@ -620,13 +640,29 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.menu_about) {
+            handleAboutClick();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
     /**
-     * Handle barcode scan click.
-     * @param v View parameter as passed from the system when the button is clicked.
+     * Add one "label: value" row to the About dialog
      */
-    public void onButtonReaderInfo(View v)
-    {
-        handleAboutClick();
+    private void addAboutRow(ViewGroup parent, int label, String value) {
+        View row = getLayoutInflater().inflate(R.layout.about_row, parent, false);
+        ((TextView) row.findViewById(R.id.label)).setText(label);
+        ((TextView) row.findViewById(R.id.value)).setText(value);
+        parent.addView(row);
     }
 
     /**
@@ -636,84 +672,47 @@ public class MainActivity extends AppCompatActivity {
 
         String appversion = "0.0";
         try {
-            appversion = this.getPackageManager().getPackageInfo("example.nordicid.com.nursampleandroid", 0).versionName;
+            appversion = this.getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }
 
         final View dialogLayout = getLayoutInflater().inflate(R.layout.about_dialog, null);
 
-        final TextView appVersion = (TextView) dialogLayout.findViewById(R.id.app_version);
-        appVersion.setText(getString(R.string.about_dialog_app) + " " + appversion);
+        final ViewGroup app = (ViewGroup) dialogLayout.findViewById(R.id.about_app);
+        addAboutRow(app, R.string.about_dialog_app, appversion);
+        addAboutRow(app, R.string.about_dialog_nurapi, mNurApi.getFileVersion());
+        addAboutRow(app, R.string.about_dialog_nurapiandroid, NurApiAndroid.getVersion());
+        addAboutRow(app, R.string.about_dialog_updatelib, NurDeviceUpdate.getVersion());
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setView(dialogLayout);
-
-        final TextView readerAttachedTextView = (TextView) dialogLayout.findViewById(R.id.reader_attached_is);
-        readerAttachedTextView.setText(getString(R.string.attached_reader_info));
-
-        final TextView nurApiVersion = (TextView) dialogLayout.findViewById(R.id.nur_api_version);
-        nurApiVersion.setText(getString(R.string.about_dialog_nurapi) + " " + mNurApi.getFileVersion());
-        nurApiVersion.setVisibility(View.VISIBLE);
-
-        final TextView nurApiAndroidVersion = (TextView) dialogLayout.findViewById(R.id.nur_apiandroid_version);
-        nurApiAndroidVersion.setText(getString(R.string.about_dialog_nurapiandroid) + " " + NurApiAndroid.getVersion());
-        nurApiAndroidVersion.setVisibility(View.VISIBLE);
-
-        final TextView nurUpdateLibVersion = (TextView) dialogLayout.findViewById(R.id.nur_updatelib_version);
-        nurUpdateLibVersion.setText(getString(R.string.about_dialog_updatelib) + " " + NurDeviceUpdate.getVersion());
-        nurUpdateLibVersion.setVisibility(View.VISIBLE);
-
-        if (mNurApi != null && mNurApi.isConnected()) {
-
-            readerAttachedTextView.setText(getString(R.string.attached_reader_info));
+        if (mNurApi.isConnected()) {
+            ((TextView) dialogLayout.findViewById(R.id.about_reader_hdr)).setText(R.string.about_reader);
+            final ViewGroup reader = (ViewGroup) dialogLayout.findViewById(R.id.about_reader);
 
             try {
                 NurRespReaderInfo readerInfo = mNurApi.getReaderInfo();
                 NurRespDevCaps devCaps = mNurApi.getDeviceCaps();
 
-
-                final TextView modelTextView = (TextView) dialogLayout.findViewById(R.id.reader_info_model);
-                modelTextView.setText(getString(R.string.about_dialog_model) + " " + readerInfo.name);
-                modelTextView.setVisibility(View.VISIBLE);
-
-                final TextView serialTextView = (TextView) dialogLayout.findViewById(R.id.reader_info_serial);
-                serialTextView.setText(getString(R.string.about_dialog_serial) + " " + readerInfo.serial);
-                serialTextView.setVisibility(View.VISIBLE);
-
-                final TextView serialDeviceTextView = (TextView) dialogLayout.findViewById(R.id.reader_info_device_serial);
-                serialDeviceTextView.setText(getString(R.string.about_dialog_device_serial) + " " + readerInfo.altSerial);
-                serialDeviceTextView.setVisibility(View.VISIBLE);
-
-                final TextView firmwareTextView = (TextView) dialogLayout.findViewById(R.id.reader_info_firmware);
-                firmwareTextView.setText(getString(R.string.about_dialog_firmware) + " " + readerInfo.swVersion);
-                firmwareTextView.setVisibility(View.VISIBLE);
-
-                final TextView bootloaderTextView = (TextView) dialogLayout.findViewById(R.id.reader_bootloader_version);
-                bootloaderTextView.setText(getString(R.string.about_dialog_bootloader) + " " + mNurApi.getVersions().secondaryVersion);
-                bootloaderTextView.setVisibility(View.VISIBLE);
-
-                final TextView secChipTextView = (TextView) dialogLayout.findViewById(R.id.reader_sec_chip_version);
-                secChipTextView.setText(getString(R.string.about_dialog_sec_chip) + " " + devCaps.secChipMajorVersion+"." + devCaps.secChipMinorVersion+"."+ devCaps.secChipMaintenanceVersion+"." + devCaps.secChipReleaseVersion);
-                secChipTextView.setVisibility(View.VISIBLE);
+                addAboutRow(reader, R.string.about_dialog_model, readerInfo.name);
+                addAboutRow(reader, R.string.about_dialog_serial, readerInfo.serial);
+                addAboutRow(reader, R.string.about_dialog_device_serial, readerInfo.altSerial);
+                addAboutRow(reader, R.string.about_dialog_firmware, readerInfo.swVersion);
+                addAboutRow(reader, R.string.about_dialog_bootloader, "" + mNurApi.getVersions().secondaryVersion);
+                addAboutRow(reader, R.string.about_dialog_sec_chip, devCaps.secChipMajorVersion + "." + devCaps.secChipMinorVersion + "." + devCaps.secChipMaintenanceVersion + "." + devCaps.secChipReleaseVersion);
 
                 if (IsAccessorySupported()) {
-                    final TextView accessoryTextView = (TextView) dialogLayout.findViewById(R.id.accessory_version);
-                    accessoryTextView.setText(getString(R.string.about_dialog_accessory) + " " + mAccExt.getFwVersion().getFullApplicationVersion());
-                    accessoryTextView.setVisibility(View.VISIBLE);
-
-                    final TextView accessoryBldrTextView = (TextView) dialogLayout.findViewById(R.id.accessory_bootloader_version);
-                    accessoryBldrTextView.setText(getString(R.string.about_dialog_accessory_bldr) + " " + mAccExt.getFwVersion().getBootloaderVersion());
-                    accessoryBldrTextView.setVisibility(View.VISIBLE);
+                    addAboutRow(reader, R.string.about_dialog_accessory, "" + mAccExt.getFwVersion().getFullApplicationVersion());
+                    addAboutRow(reader, R.string.about_dialog_accessory_bldr, "" + mAccExt.getFwVersion().getBootloaderVersion());
                 }
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        } else {
-            readerAttachedTextView.setText(getString(R.string.no_reader_attached));
         }
 
-        builder.show();
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.about)
+                .setView(dialogLayout)
+                .setPositiveButton(R.string.close, null)
+                .show();
     }
 }

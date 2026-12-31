@@ -1,37 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-<LinearLayout android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:orientation="vertical"
-	xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingTop="8dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="8dp">
 
-	<TextView
-		android:id="@+id/textView8"
-		android:layout_width="match_parent"
-		android:layout_height="25dp"
-		android:gravity="end"
-		android:textAlignment="gravity"
-		android:text="EPC                                   RSSI (dBm)" />
+        <TextView
+            style="@style/Text.Help"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/taglist_epc" />
 
-	<ListView xmlns:android="http://schemas.android.com/apk/res/android"
-		android:id="@+id/tags_listview"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:layout_gravity="end"
-		android:choiceMode="singleChoice"
-		android:divider="@android:color/transparent"></ListView>
+        <TextView
+            style="@style/Text.Help"
+            android:layout_width="wrap_content"
+            android:text="@string/taglist_rssi" />
+
+    </LinearLayout>
+
+    <View
+        style="@style/Divider" />
+
+    <ListView
+        android:id="@+id/tags_listview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@color/border_subtle"
+        android:dividerHeight="1dp" />
+
+    <TextView
+        android:id="@+id/tags_empty"
+        style="@style/Text.Help"
+        android:padding="16dp"
+        android:text="@string/taglist_empty" />
 
 </LinearLayout>
-
-
-
-
-
-
-
-
-
-
-
-
-

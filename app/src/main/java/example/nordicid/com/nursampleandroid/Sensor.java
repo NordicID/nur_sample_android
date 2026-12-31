@@ -1,19 +1,18 @@
 package example.nordicid.com.nursampleandroid;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
-import android.text.InputType;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.ProgressBar;
-import android.widget.SimpleAdapter;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -43,9 +42,8 @@ import com.nordicid.nurapi.NurEventTraceTag;
 import com.nordicid.nurapi.NurEventTriggeredRead;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
-public class Sensor extends Activity {
+public class Sensor extends AppCompatActivity {
 
     public static final String TAG = "NUR_SAMPLE";
 
@@ -74,15 +72,14 @@ public class Sensor extends Activity {
     private static Button mButtonGetRangeValue;
     private static ProgressBar mProgressRange;
 
-    private static EditText mEditIOEvent;
+    private static TextView mLogText;
 
     //Range Data var
     private static int mRangeData = 0;
 
-    //ListView and adapter for showing sensors found
-    private ListView mSensorsListView;
-    private SimpleAdapter mSensorListViewAdapter;
-    private ArrayList<HashMap<String, String>> mSensorListViewAdapterData = new ArrayList<HashMap<String,String>>();
+    //Dropdown list and adapter for showing sensors found
+    private Spinner mSensorsSpinner;
+    private ArrayAdapter<String> mSensorsAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -119,53 +116,25 @@ public class Sensor extends Activity {
         mProgressRange = (ProgressBar)findViewById(R.id.progressBarRange);
         mProgressRange.setMax(300); //300mm MAX (may changed..)
 
-        //IOEvents are shown in this editext
-        mEditIOEvent = (EditText)findViewById(R.id.editIOEvent);
-
-        mSensorsListView = (ListView)findViewById(R.id.sensors_listview);
-        //sets the adapter for listview
-        mSensorListViewAdapter = new SimpleAdapter(this, mSensorListViewAdapterData, R.layout.sensorlist_row, new String[] {"sensor"}, new int[] {R.id.sensorRow});
-        mSensorsListView.setAdapter(mSensorListViewAdapter);
-
-        //List item (sensor) selected
-        mSensorsListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                selectedSensor = (int)id;
-                view.setSelected(true);
-                Log.i(TAG,"Selected:" + selectedSensor + " Sensors=" + sensorList.size());
-                UpdateSensorControls();
-            }
-        });
-
-        mEditIOEvent.setOnClickListener(new View.OnClickListener() {
+        //IOEvents are shown in this text
+        mLogText = (TextView)findViewById(R.id.text_log);
+        findViewById(R.id.buttonClearLog).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                mEditIOEvent.getText().clear();
+                mLogText.setText("");
             }
         });
 
-        try {
-            HashMap<String, String> tmp = new HashMap<String, String>();
+        selectedSensor = -1;
+        mSensorsSpinner = (Spinner)findViewById(R.id.sensors_spinner);
+        mSensorsAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item);
+        mSensorsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
+        try {
             sensorList = mAccExt.accSensorEnumerate();
             //iterate sensor list. sensorList is null if no sensors available
-            for(int x=0;x<sensorList.size();x++) {
-                AccSensorConfig cfg = sensorList.get(x);
-                //Features of sensor telling us what we can do with it.
-                String featureTxt="Features:";
-                ACC_SENSOR_FEATURE featureFlags[] = cfg.getFeatureFlags();
-
-                for(int i=0;i<featureFlags.length;i++) {
-                    featureTxt+=featureFlags[i].toString() + "/";
-                }
-
-                String row = cfg.source + " (" + featureTxt + ")";
-
-                tmp.put("sensor", row);
-                mSensorListViewAdapterData.add(tmp);
-            }
+            for(int x=0;x<sensorList.size();x++)
+                mSensorsAdapter.add(sensorList.get(x).source.toString());
         } catch (Exception e) {
             Log.e(TAG,"Error enumerating sensors:" + e.getMessage());
         }
@@ -260,16 +229,26 @@ public class Sensor extends Activity {
             }
         });
 
-        mSensorListViewAdapter.notifyDataSetChanged();
+        //Sensor selected. The first sensor is selected automatically when the list is shown.
+        mSensorsSpinner.setAdapter(mSensorsAdapter);
+        mSensorsSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedSensor = position;
+                Log.i(TAG,"Selected:" + selectedSensor + " Sensors=" + sensorList.size());
+                showSensorFeatures(sensorList.get(position));
+                UpdateSensorControls();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) { }
+        });
 
         if(sensorList != null) {
             if(sensorList.size() == 0)
                 Toast.makeText(getApplicationContext(), "No Sensors", Toast.LENGTH_LONG).show();
             else
-            {
-                Toast.makeText(getApplicationContext(), "Select sensor from list", Toast.LENGTH_LONG).show();
                 Logger(sensorList.size() + " sensors available");
-            }
         }
         else {
             Toast.makeText(getApplicationContext(), "No Sensors available", Toast.LENGTH_LONG).show();
@@ -282,6 +261,19 @@ public class Sensor extends Activity {
 
         }catch (Exception e) {}
 
+    }
+
+    /**
+     * Features of sensor telling us what we can do with it.
+     */
+    private void showSensorFeatures(AccSensorConfig cfg) {
+        StringBuilder features = new StringBuilder();
+        for (ACC_SENSOR_FEATURE feature : cfg.getFeatureFlags()) {
+            if (features.length() > 0)
+                features.append(", ");
+            features.append(feature);
+        }
+        ((TextView)findViewById(R.id.text_sensor_features)).setText(getString(R.string.sensor_features, features));
     }
 
     private void UpdateSensorControls() {
@@ -347,7 +339,7 @@ public class Sensor extends Activity {
             @Override
             public void run() {
                 mProgressRange.setProgress(mRangeData);
-                mRangeValue.setText(mRangeData +" mm");
+                mRangeValue.setText(getString(R.string.sensor_range_value, mRangeData));
             }
         });
     }
@@ -356,7 +348,8 @@ public class Sensor extends Activity {
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
-                mEditIOEvent.append("> " + msg);
+                //The newest on top
+                mLogText.setText(msg.trim() + "\n" + mLogText.getText());
                 Log.w(TAG, msg);
             }
         });

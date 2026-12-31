@@ -1,18 +1,14 @@
 package example.nordicid.com.nursampleandroid;
 
 import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
 import android.os.Bundle;
-import android.view.Display;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.view.animation.LinearInterpolator;
 import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.SimpleAdapter;
@@ -27,7 +23,7 @@ import java.util.HashMap;
 import example.nordicid.com.nursampleandroid.TraceTagController.TraceTagListener;
 import example.nordicid.com.nursampleandroid.TraceTagController.TracedTagInfo;
 
-public class Trace extends Activity {
+public class Trace extends AppCompatActivity {
 
     //Handle of NurApi will be fetch from MainActivity
     private static NurApi mNurApi;
@@ -41,7 +37,7 @@ public class Trace extends Activity {
     //UI
     private Button mRefreshButton;
     private TextView mTraceableEpcEditText;
-    private EditText mPctText;
+    private TextView mPctText;
     private ProgressBar mProgressBar;
 
     //Controller of Trace tag
@@ -65,22 +61,9 @@ public class Trace extends Activity {
         mNurApi = MainActivity.GetNurApi();
 
         mProgressBar = (ProgressBar) findViewById(R.id.progressBar);
-        mPctText = (EditText) findViewById(R.id.pct_text);
+        mPctText = (TextView) findViewById(R.id.pct_text);
         mTraceableEpcEditText = (TextView) findViewById(R.id.locate_epc_edittext);
         mTraceController = new TraceTagController(mNurApi);
-
-        // Do not save EditText state
-        mTraceableEpcEditText.setSaveEnabled(false);
-
-        ViewGroup.LayoutParams lp = mProgressBar.getLayoutParams();
-        WindowManager wm = (WindowManager) Trace.this.getSystemService(Context.WINDOW_SERVICE);
-        Display display = wm.getDefaultDisplay();
-        Point size = new Point();
-        display.getSize(size);
-        lp.width = size.x / 3;
-        lp.height = size.x / 3;
-        mProgressBar.setLayoutParams(lp);
-        mPctText.setLayoutParams(lp);
 
         mTraceController.setListener(new TraceTagListener() {
             @Override
@@ -109,7 +92,8 @@ public class Trace extends Activity {
         //sets the adapter for listview
         mTagsListViewAdapter = new SimpleAdapter(this, mListViewAdapterData, R.layout.taglist_row, new String[] {"epc","rssi"}, new int[] {R.id.tagText,R.id.rssiText});
         mTagsListView.setAdapter(mTagsListViewAdapter);
-        mTagsListView.setCacheColorHint(0);
+        mTagsListView.setEmptyView(findViewById(R.id.tags_empty));
+        mTagsListView.setChoiceMode(ListView.CHOICE_MODE_SINGLE); //Highlight the traced tag
 
         //List item selected
         mTagsListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -135,7 +119,7 @@ public class Trace extends Activity {
                 //Start tag tracing using selected tag
                 try {
                     mSelectedEpc = mSelectedTag.get("epc");
-                    mTraceableEpcEditText.setText("Trace tag: " + mSelectedEpc);
+                    mTraceableEpcEditText.setText(mSelectedEpc);
                     //Set tag to be traced..
                     mTraceController.setTagTrace(mSelectedEpc);
                     //..and start tracing..
@@ -160,6 +144,8 @@ public class Trace extends Activity {
                         stopTrace();
                         ShowProgressBar(0);
                         mTraceableEpcEditText.setText("");
+                        mTagsListView.clearChoices();
+                        mTagsListViewAdapter.notifyDataSetChanged();
                         return;
                     }
 
@@ -209,7 +195,7 @@ public class Trace extends Activity {
                 else if (!mNurApi.isConnected())
                     Toast.makeText(this, "Reader not connected", Toast.LENGTH_SHORT).show();
                 else  if (mTraceController.startTagTrace(mSelectedEpc))
-                    mRefreshButton.setText("STOP");
+                    mRefreshButton.setText(R.string.trace_stop);
                 else
                     Toast.makeText(this, "Invalid EPC", Toast.LENGTH_SHORT).show();
             }
@@ -226,7 +212,7 @@ public class Trace extends Activity {
         if (mTraceController.isTracingTag())
         {
             mTraceController.stopTagTrace();
-            mRefreshButton.setText("Refresh");
+            mRefreshButton.setText(R.string.trace_refresh);
         }
     }
 
@@ -261,6 +247,7 @@ public class Trace extends Activity {
         mNurApi.getStorage().clear();
         mTagStorage.clear();
         mListViewAdapterData.clear();
+        mTagsListView.clearChoices();
         mTagsListViewAdapter.notifyDataSetChanged();
     }
 

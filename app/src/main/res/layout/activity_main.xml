@@ -1,179 +1,279 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_centerHorizontal="false"
-    android:layout_gravity="top"
-    android:background="@android:color/black"
-    android:orientation="vertical"
-    tools:layout_height="match_parent">
-
-    <TableLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:layout_editor_absoluteX="4dp"
-        tools:layout_editor_absoluteY="4dp">
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:background="@android:color/black">
-
-            <Button
-                android:id="@+id/button_connect"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="2"
-                android:onClick="onConnectClick"
-                android:text="Connect"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-            <ImageButton
-                android:id="@+id/imageButtonPower"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:onClick="onPowerOffClick"
-                app:srcCompat="@android:drawable/ic_lock_power_off" />
-
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:background="@android:color/black">
-
-            <Button
-                android:id="@+id/button_readerinfo"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="2"
-                android:onClick="onButtonReaderInfo"
-                android:text="About..."
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-            <Button
-                android:id="@+id/button_sensors"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:onClick="onButtonSensors"
-                android:text="Sensors"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:background="@android:color/black">
-
-            <Button
-                android:id="@+id/button_barcode"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="2"
-                android:onClick="onButtonBarcode"
-                android:text="Barcode"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-            <Button
-                android:id="@+id/button_inventory"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:onClick="onButtonInventory"
-                android:text="RFID Inventory"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:background="@android:color/black">
-
-            <Button
-                android:id="@+id/button_trace"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="2"
-                android:onClick="onButtonTrace"
-                android:text="Trace"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-            <Button
-                android:id="@+id/button_write"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:onClick="onButtonWrite"
-                android:text="Write"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="125dp"
-            android:background="@android:color/black">
-
-            <Button
-                android:id="@+id/button_update_local"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="2"
-                android:background="@android:color/holo_blue_light"
-                android:onClick="onButtonUpdateLocal"
-                android:text="Update from local..."
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-            <Button
-                android:id="@+id/button_update_server"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:onClick="onButtonUpdateServer"
-                android:text="Update from server"
-                android:background="@android:color/holo_orange_light"
-                tools:layout_editor_absoluteX="5dp"
-                tools:layout_editor_absoluteY="3dp" />
-
-        </TableRow>
-
-    </TableLayout>
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:id="@+id/bottom_bar"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@android:color/background_dark"
-        android:gravity="bottom"
-        android:orientation="vertical">
+        style="@style/Page">
 
+        <LinearLayout
+            style="@style/Card">
 
-        <TextView
-            android:id="@+id/text_conn_status"
-            android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:layout_weight="20"
-            android:background="@android:color/black"
-            android:ems="10"
-            android:focusable="false"
-            android:fontFamily="@font/lato_black"
-            android:gravity="bottom|start"
-            android:textColor="#FFF"
-            android:textSize="18dp" />
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/reader" />
+
+            <LinearLayout
+                style="@style/CardBody">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/text_reader_name"
+                        style="@style/Text.Big"
+                        android:layout_width="0dp"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/no_reader" />
+
+                    <TextView
+                        android:id="@+id/text_conn_status"
+                        style="@style/Text.Badge"
+                        android:text="@string/disconnected" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <Button
+                        android:id="@+id/button_connect"
+                        style="@style/Button"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:onClick="onConnectClick"
+                        android:text="@string/connect" />
+
+                    <Button
+                        android:id="@+id/button_shutdown"
+                        style="@style/Button.Danger"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:onClick="onShutdownClick"
+                        android:text="@string/shutdown" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/functions" />
+
+            <LinearLayout
+                android:id="@+id/button_inventory"
+                style="@style/FunctionRow"
+                android:onClick="onButtonInventory">
+
+                <ImageView
+                    style="@style/FunctionIcon"
+                    android:src="@drawable/ic_rss"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    style="@style/FunctionText">
+
+                    <TextView
+                        style="@style/FunctionTitle"
+                        android:text="@string/inventory_hdr" />
+
+                    <TextView
+                        style="@style/Text.Help"
+                        android:text="@string/inventory_desc" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+            <View
+                style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/button_trace"
+                style="@style/FunctionRow"
+                android:onClick="onButtonTrace">
+
+                <ImageView
+                    style="@style/FunctionIcon"
+                    android:src="@drawable/ic_search_location"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    style="@style/FunctionText">
+
+                    <TextView
+                        style="@style/FunctionTitle"
+                        android:text="@string/trace_hdr" />
+
+                    <TextView
+                        style="@style/Text.Help"
+                        android:text="@string/trace_desc" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+            <View
+                style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/button_write"
+                style="@style/FunctionRow"
+                android:onClick="onButtonWrite">
+
+                <ImageView
+                    style="@style/FunctionIcon"
+                    android:src="@drawable/ic_pencil_alt"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    style="@style/FunctionText">
+
+                    <TextView
+                        style="@style/FunctionTitle"
+                        android:text="@string/write_hdr" />
+
+                    <TextView
+                        style="@style/Text.Help"
+                        android:text="@string/write_desc" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+            <View
+                style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/button_barcode"
+                style="@style/FunctionRow"
+                android:onClick="onButtonBarcode">
+
+                <ImageView
+                    style="@style/FunctionIcon"
+                    android:src="@drawable/ic_barcode"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    style="@style/FunctionText">
+
+                    <TextView
+                        style="@style/FunctionTitle"
+                        android:text="@string/barcode_hdr" />
+
+                    <TextView
+                        style="@style/Text.Help"
+                        android:text="@string/barcode_desc" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+            <View
+                style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/button_sensors"
+                style="@style/FunctionRow"
+                android:onClick="onButtonSensors">
+
+                <ImageView
+                    style="@style/FunctionIcon"
+                    android:src="@drawable/ic_ruler_horizontal"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    style="@style/FunctionText">
+
+                    <TextView
+                        style="@style/FunctionTitle"
+                        android:text="@string/sensor_hdr" />
+
+                    <TextView
+                        style="@style/Text.Help"
+                        android:text="@string/sensor_desc" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card">
+
+            <TextView
+                style="@style/CardHeader"
+                android:text="@string/firmware_update" />
+
+            <LinearLayout
+                style="@style/CardBody"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button_update_local"
+                    style="@style/Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:onClick="onButtonUpdateLocal"
+                    android:text="@string/update_local" />
+
+                <Button
+                    android:id="@+id/button_update_server"
+                    style="@style/Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:onClick="onButtonUpdateServer"
+                    android:text="@string/update_server" />
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
-</LinearLayout>
+
+</ScrollView>

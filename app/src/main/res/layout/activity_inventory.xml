@@ -1,195 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    tools:context="example.nordicid.com.nursampleandroid.Inventory">
+    android:layout_height="match_parent">
 
+    <LinearLayout
+        style="@style/Page">
 
-    <TableLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/black">
+        <LinearLayout
+            style="@style/Card">
 
             <TextView
-                android:id="@+id/header"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@string/inventory_hdr"
-                android:textAlignment="center"
-                android:textColor="@android:color/holo_green_light"
-                android:textSize="30sp" />
-        </TableRow>
+                style="@style/CardHeader"
+                android:text="@string/result" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            <LinearLayout
+                style="@style/CardBody">
 
-            <TextView
-                android:id="@+id/textViewInvStrHdr"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_stream_trigger"
-                android:textColor="@android:color/black"
-                android:textSize="18sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-        </TableRow>
+                    <TextView
+                        android:id="@+id/text_result"
+                        style="@style/Text.Big"
+                        android:layout_width="0dp"
+                        android:layout_marginRight="12dp"
+                        android:layout_weight="1"
+                        tools:text="24 tags" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+                    <TextView
+                        android:id="@+id/text_status"
+                        style="@style/Text.Badge"
+                        android:maxWidth="180dp"
+                        android:text="@string/inventory_wait_buttonpress" />
 
-            <TextView
-                android:id="@+id/textViewInvStr1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_line_1" />
-        </TableRow>
+                </LinearLayout>
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+                <TextView
+                    style="@style/Text.Help"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/inventory_last_epc" />
 
-            <TextView
-                android:id="@+id/textViewInvStr2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_line_2" />
-        </TableRow>
+                <TextView
+                    android:id="@+id/text_epc"
+                    style="@style/Text.Mono"
+                    tools:text="E2801190200071E2A54A0306" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            </LinearLayout>
 
-            <ToggleButton
-                android:id="@+id/toggleButtonInvStream"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ToggleButton"
-                android:textOff="@string/inventory_stream_start"
-                android:textOn="@string/inventory_stream_stop" />
+        </LinearLayout>
 
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        <LinearLayout
+            style="@style/Card">
 
             <TextView
-                android:id="@+id/textViewSingleHdr"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_single_hdr"
-                android:textColor="@android:color/black"
-                android:textSize="18sp" />
-        </TableRow>
+                style="@style/CardHeader"
+                android:text="@string/inventory_stream" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            <LinearLayout
+                style="@style/CardBody">
 
-            <TextView
-                android:id="@+id/textViewSingle1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_single_mustfound" />
-        </TableRow>
+                <TextView
+                    android:id="@+id/text_stream_help"
+                    style="@style/Text"
+                    android:text="@string/inventory_stream_help_trigger" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+                <ToggleButton
+                    android:id="@+id/toggleButtonInvStream"
+                    style="@style/Button.Toggle"
+                    android:layout_marginTop="12dp"
+                    android:textOff="@string/inventory_stream_start"
+                    android:textOn="@string/inventory_stream_stop" />
 
-            <TextView
-                android:id="@+id/textViewSingle2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_single_press_unpair" />
-        </TableRow>
+            </LinearLayout>
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/textViewSingle3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_point_reader" />
-        </TableRow>
+    </LinearLayout>
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <TextView
-                android:id="@+id/textViewSingle4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_reading_stop" />
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <Button
-                android:id="@+id/buttonScanSingleTag"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/inventory_scan_single"
-                tools:onClick="onScanSingleClick" />
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <TextView
-                android:id="@+id/textView5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="15sp" />
-
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/text_status"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@string/inventory_wait_buttonpress"
-                android:textAlignment="center"
-                android:textColor="@color/colorPrimaryDark"
-                android:textSize="24sp" />
-        </TableRow>
-    </TableLayout>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="21dp">
-
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/text_result"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/text_epc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:textSize="18sp" />
-</LinearLayout>
+</ScrollView>

@@ -1,11 +1,12 @@
 package example.nordicid.com.nursampleandroid;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -21,7 +22,7 @@ import com.nordicid.nurapi.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class WriteTag extends Activity {
+public class WriteTag extends AppCompatActivity {
 
     //Handles of these will be fetch from MainActivity
     private static NurApi mNurApi;
@@ -60,7 +61,7 @@ public class WriteTag extends Activity {
         //sets the adapter for listview
         mTagsListViewAdapter = new SimpleAdapter(this, mListViewAdapterData, R.layout.taglist_row, new String[] {"epc","rssi"}, new int[] {R.id.tagText,R.id.rssiText});
         mTagsListView.setAdapter(mTagsListViewAdapter);
-        mTagsListView.setCacheColorHint(0);
+        mTagsListView.setEmptyView(findViewById(R.id.tags_empty));
 
         //List item selected
         mTagsListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -171,11 +172,9 @@ public class WriteTag extends Activity {
         View dialogLayout = getLayoutInflater().inflate(R.layout.dialog_write,null);
         final AlertDialog.Builder builder = new AlertDialog.Builder(this);
 
+        builder.setTitle(R.string.write_dialog_title);
         builder.setView(dialogLayout);
         mSelectedEPC = tag.get("epc");
-
-        final TextView currentEpcTextView = (TextView) dialogLayout.findViewById(R.id.write_dialog_current);
-        currentEpcTextView.setText("Write new EPC");
 
         final EditText newEpcEditText = (EditText) dialogLayout.findViewById(R.id.write_dialog_new);
         newEpcEditText.setText(mSelectedEPC);
@@ -194,12 +193,12 @@ public class WriteTag extends Activity {
 
                 //Length of EPC must be correct. This shows different field color if length is not correct
                 if (newEpcEditText.getText().toString().length() == 0 || (newEpcEditText.getText().toString().length() % 4) != 0) {
-                    newEpcEditText.setBackgroundColor(getResources().getColor(android.R.color.holo_red_light));
+                    newEpcEditText.setBackgroundResource(R.drawable.input_error);
                     newEpcOK = false;
                 }
                 else {
                     //All ok
-                    newEpcEditText.setBackgroundColor(getResources().getColor(android.R.color.white));
+                    newEpcEditText.setBackgroundResource(R.drawable.input);
                     newEpcOK = true;
                 }
             }
@@ -280,8 +279,7 @@ public class WriteTag extends Activity {
         @Override
         protected void onPostExecute(String result) {
             if(result.isEmpty()) {
-                mWritingStatus.setTextColor(Color.rgb(0,160,0));
-                mWritingStatus.setText("Write success");
+                Badge.SUCCESS.show(mWritingStatus, getString(R.string.write_success));
                 try { //Refresh list
                     doSingleInventory();
                 } catch (Exception e) {
@@ -289,15 +287,14 @@ public class WriteTag extends Activity {
             }
             else
             {
-                mWritingStatus.setTextColor(Color.rgb(160,0,0));
-                mWritingStatus.setText(result); //Show error
+                Badge.DANGER.show(mWritingStatus, result); //Show error
             }
         }
 
         @Override
         protected void onPreExecute() {
-            mWritingStatus.setTextColor(Color.rgb(0,0,160));
-            mWritingStatus.setText("Writing...");
+            mWritingStatus.setVisibility(View.VISIBLE);
+            Badge.INFO.show(mWritingStatus, getString(R.string.write_ongoing));
         }
 
         @Override
