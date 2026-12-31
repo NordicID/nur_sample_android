@@ -36,10 +36,13 @@
         <activity
             android:name=".Sensor"
             android:exported="true"
-            android:label="@string/title_activity_sensor"
-            android:theme="@style/AppTheme.NoActionBar">
-        </activity>
-        <activity android:name=".MainActivity" android:exported="true">
+            android:label="@string/sensor_hdr"
+            android:parentActivityName=".MainActivity" />
+        <!-- singleTop: back arrow of the other screens returns to the existing MainActivity, which holds the reader connection -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -49,24 +52,32 @@
         <activity
             android:name=".Barcode"
             android:exported="true"
+            android:label="@string/barcode_hdr"
+            android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".Inventory"
             android:exported="true"
+            android:label="@string/inventory_hdr"
+            android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".WriteTag"
             android:exported="true"
+            android:label="@string/write_hdr"
+            android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".Trace"
             android:exported="true"
+            android:label="@string/trace_hdr"
+            android:parentActivityName=".MainActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name="com.nordicid.nurapi.NurDeviceListActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@android:style/Theme.Dialog" />
+            android:theme="@style/AppTheme.DeviceList" />
 
         <service
             android:name="com.nordicid.nurapi.UartService"

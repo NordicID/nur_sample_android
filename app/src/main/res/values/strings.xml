@@ -1,54 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App -->
     <string name="app_name">NurSampleAndroid</string>
-    <string name="iLOG">NURLOG</string>
+    <string name="main_title">NUR sample</string>
 
-    <string name="no_reader_attached">No reader connected</string>
-    <string name="attached_reader_info">Attached reader info:</string>
-    <string name="about_dialog_app">App version:</string>
-    <string name="about_dialog_model">Model:</string>
-    <string name="about_dialog_serial">NUR serial number:</string>
-    <string name="about_dialog_device_serial">Device serial number:</string>
-    <string name="about_dialog_firmware">Firmware:</string>
-    <string name="about_dialog_bootloader">Bootloader:</string>
-    <string name="about_dialog_sec_chip">Secondary chip:</string>
-    <string name="about_dialog_nurapi">NurApi java:</string>
-    <string name="about_dialog_nurapiandroid">NurApi Android:</string>
-    <string name="about_dialog_updatelib">NurDeviceUpdate:</string>
+    <!-- Main screen -->
+    <string name="reader">Reader</string>
+    <string name="no_reader">No reader</string>
+    <string name="connected">Connected</string>
+    <string name="connecting">Connecting</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="shutdown">Shutdown</string>
+    <string name="shutting_down">Reader is shutting down</string>
+    <string name="shutdown_not_supported">Shutdown not supported</string>
+    <string name="not_connected">Reader not connected</string>
+    <string name="functions">Functions</string>
+    <string name="firmware_update">Firmware update</string>
+    <string name="update_local">From file</string>
+    <string name="update_server">From server</string>
+
+    <!-- About dialog -->
+    <string name="about">About</string>
+    <string name="close">Close</string>
+    <string name="about_application">Application</string>
+    <string name="about_license">Released under the MIT License.</string>
+    <string name="no_reader_connected">No reader connected</string>
+    <string name="about_reader">Connected reader</string>
+    <string name="about_dialog_app">App version</string>
+    <string name="about_dialog_model">Model</string>
+    <string name="about_dialog_serial">NUR serial</string>
+    <string name="about_dialog_device_serial">Device serial</string>
+    <string name="about_dialog_firmware">Firmware</string>
+    <string name="about_dialog_bootloader">Bootloader</string>
+    <string name="about_dialog_sec_chip">Secondary chip</string>
+    <string name="about_dialog_nurapi">NurApi Java</string>
+    <string name="about_dialog_nurapiandroid">NurApi Android</string>
+    <string name="about_dialog_updatelib">NurDeviceUpdate</string>
+    <string name="about_dialog_accessory">Accessory</string>
     <string name="about_dialog_accessory_bldr">Accessory bootloader</string>
-    <string name="about_dialog_accessory">Accessory:</string>
 
+    <!-- Shared -->
+    <string name="result">Result</string>
+    <string name="cancel">Cancel</string>
+    <string name="empty_value">—</string>
+    <string name="taglist_epc">EPC</string>
+    <string name="taglist_rssi">RSSI (dBm)</string>
+    <string name="taglist_empty">No tags. Refresh the list to read the tags near the reader.</string>
+
+    <!-- Inventory -->
     <string name="inventory_hdr">Inventory</string>
-    <string name="inventory_stream_trigger">InventoryStream (Trigger button)</string>
-    <string name="inventory_line_1">1. Press and keep trigger button down. (Inventory started)</string>
-    <string name="inventory_line_2">2. Release trigger to stop</string>
-    <string name="inventory_stream_start">Start inventory stream</string>
-    <string name="inventory_stream_stop">Stop</string>
-    <string name="inventory_single_hdr">Single tag (Unpair button)</string>
-    <string name="inventory_single_mustfound">Single tag must found before read accepted.</string>
-    <string name="inventory_single_press_unpair">Press Unpair button for starting single tag read.</string>
-    <string name="inventory_point_reader">Point reader antenna near tag (~5cm)</string>
-    <string name="inventory_reading_stop">Reading stop automatically when single tag found or timeout ( 7 sec)</string>
-    <string name="inventory_scan_single">Scan single tag</string>
-    <string name="inventory_wait_buttonpress">Waiting button press..</string>
+    <string name="inventory_desc">Read all tags near the reader</string>
+    <string name="inventory_last_epc">Last EPC</string>
+    <string name="inventory_tags">%d tags</string>
+    <string name="inventory_wait_buttonpress">Waiting for button press</string>
+    <string name="inventory_streaming">Inventory streaming</string>
+    <string name="inventory_stream">Inventory stream</string>
+    <string name="inventory_stream_help_trigger">Read all tags in the field. Press the button below, or press and hold the trigger of the reader.</string>
+    <string name="inventory_stream_help_button">Read all tags in the field until stopped.</string>
+    <string name="inventory_stream_start">Start inventory</string>
+    <string name="inventory_stream_stop">Stop inventory</string>
 
-    <string name="trace_tag">Trace tag</string>
-    <string name="trace_texthint">Select EPC to trace from list</string>
-    <string name="trace_refresh">Refresh</string>
+    <!-- Trace -->
+    <string name="trace_hdr">Trace tag</string>
+    <string name="trace_desc">Locate one tag by signal strength</string>
+    <string name="trace_signal">Signal strength</string>
+    <string name="trace_zero">0%</string>
+    <string name="trace_texthint">No tag selected</string>
+    <string name="trace_refresh">Refresh list</string>
+    <string name="trace_stop">Stop</string>
+    <string name="trace_list">Select a tag to trace</string>
 
+    <!-- Write -->
     <string name="write_hdr">Write tag</string>
-    <string name="write_hdr_1">Writing new EPC on tag</string>
-    <string name="write_line_1">1. Press \'Refresh list\' button for reading tags near.</string>
-    <string name="write_line_2">2. Select tag from list for writing</string>
+    <string name="write_desc">Write a new EPC to a tag</string>
+    <string name="write_near">Tags near the reader</string>
+    <string name="write_help">Refresh the list to read the tags near the reader, then select the tag to write.</string>
     <string name="write_refresh_but">Refresh list</string>
+    <string name="write_list">Select a tag to write</string>
+    <string name="write_dialog_title">Write new EPC</string>
+    <string name="write_new_epc">New EPC</string>
+    <string name="write_epc_help">Hexadecimal. The length must be a multiple of 4 characters.</string>
+    <string name="write">Write</string>
+    <string name="write_ongoing">Writing</string>
+    <string name="write_success">Write success</string>
 
+    <!-- Barcode -->
     <string name="barcode_hdr">Barcode</string>
-    <string name="barcode_hdr_1">Writing new EPC on tag</string>
-    <string name="barcode_line_1">1. Press and keep trigger button down. (Aiming started)</string>
-    <string name="barcode_line_2">2. Aim to barcode</string>
-    <string name="barcode_line_3">3. Release trigger for starting scan.</string>
-    <string name="barcode_status">Waiting trigger..</string>
+    <string name="barcode_desc">Scan barcodes with the reader</string>
+    <string name="barcode_how">How to scan</string>
+    <string name="barcode_steps">1. Press and hold the trigger to start aiming.\n2. Aim at the barcode.\n3. Release the trigger to scan.</string>
+    <string name="barcode_status">Waiting for trigger</string>
+    <string name="barcode_aiming">Aiming</string>
+    <string name="barcode_scanning">Scanning barcode</string>
+    <string name="barcode_not_found">No barcode found</string>
+    <string name="barcode_cancelled">Cancelled</string>
+    <string name="barcode_no_hardware">No barcode scanner found</string>
+    <string name="barcode_error">Error: %d</string>
 
-    <string name="title_activity_sensor">Sensor</string>
-    <string name="sensor_hdr">Sensor</string>
-    <string name="sensor_texthint">Select sensor from list</string>
+    <!-- Sensors -->
+    <string name="sensor_hdr">Sensors</string>
+    <string name="sensor_desc">Sensor modes, filters and range</string>
+    <string name="sensor_range">Range</string>
+    <string name="sensor_range_value">%d mm</string>
+    <string name="sensor_range_zero">0 mm</string>
+    <string name="sensor_read_range">Read range</string>
+    <string name="sensor_source">Sensor</string>
+    <string name="sensor_features">Features: %s</string>
+    <string name="sensor_mode_gpio">GPIO mode</string>
+    <string name="sensor_mode_stream">Stream mode</string>
+    <string name="sensor_apply_mode">Apply mode</string>
+    <string name="sensor_filter">Filter</string>
+    <string name="sensor_filter_range">Range filter (mm)</string>
+    <string name="sensor_filter_time">Time filter (ms)</string>
+    <string name="sensor_low">Low</string>
+    <string name="sensor_high">High</string>
+    <string name="sensor_apply_filter">Apply filter</string>
+    <string name="sensor_log">Event log</string>
+    <string name="sensor_clear_log">Clear log</string>
 </resources>

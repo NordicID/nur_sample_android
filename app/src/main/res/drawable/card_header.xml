@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navy stripe on the left edge and a thin line at the bottom -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/brady_navy" />
+            <corners android:topLeftRadius="8dp" android:topRightRadius="12dp" />
+        </shape>
+    </item>
+    <item android:left="4dp">
+        <shape>
+            <solid android:color="@color/border_subtle" />
+            <corners android:topRightRadius="12dp" />
+        </shape>
+    </item>
+    <item android:bottom="1dp" android:left="4dp">
+        <shape>
+            <solid android:color="@color/surface" />
+            <corners android:topRightRadius="8dp" />
+        </shape>
+    </item>
+</layer-list>

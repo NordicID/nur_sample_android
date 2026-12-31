@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of a tag list row. The selected tag is highlighted. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/brady_navy_tint" android:state_activated="true" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

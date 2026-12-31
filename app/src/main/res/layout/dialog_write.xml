@@ -1,50 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical" >
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="16dp"
+    android:paddingRight="24dp"
+    android:paddingBottom="20dp">
 
-    <TextView 
-        android:id="@+id/write_dialog_current"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
-        android:layout_marginLeft="15dp" />
-    
+    <TextView
+        style="@style/Text.Help"
+        android:labelFor="@+id/write_dialog_new"
+        android:text="@string/write_new_epc" />
+
     <EditText
         android:id="@+id/write_dialog_new"
+        style="@style/Input"
+        android:layout_marginTop="4dp"
+        android:fontFamily="monospace"
+        android:inputType="textNoSuggestions"
+        android:textSize="14sp" />
+
+    <TextView
+        style="@style/Text.Help"
+        android:layout_marginTop="4dp"
+        android:text="@string/write_epc_help" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginLeft="15dp"
-        android:hint="New EPC.." />
-    
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:weightSum="2" 
-        android:layout_marginTop="20dp"
-        android:layout_gravity="right" >
-        
-        <Button 
+        android:layout_marginTop="20dp">
+
+        <Button
             android:id="@+id/dialog_cancel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="cancel"
-            android:padding="5dp"
-            android:layout_marginRight="15dp"
-            android:textSize="15sp"/>
-        
+            style="@style/Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/cancel" />
+
         <Button
             android:id="@+id/dialog_write"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="WRITE"
-            android:padding="5dp"
-            android:textSize="15sp"
-            android:textColor="@android:color/holo_blue_light"/>
-        
+            style="@style/Button"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:text="@string/write" />
+
     </LinearLayout>
 
 </LinearLayout>

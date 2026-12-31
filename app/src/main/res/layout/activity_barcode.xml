@@ -1,116 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    tools:context="example.nordicid.com.nursampleandroid.Barcode">
+    android:layout_height="match_parent">
 
+    <LinearLayout
+        style="@style/Page">
 
-    <TableLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/black">
+        <LinearLayout
+            style="@style/Card">
 
             <TextView
-                android:id="@+id/header"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@string/barcode_hdr"
-                android:textAlignment="center"
-                android:textColor="@android:color/holo_green_light"
-                android:textSize="30sp" />
-        </TableRow>
+                style="@style/CardHeader"
+                android:text="@string/result" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            <LinearLayout
+                style="@style/CardBody">
 
-            <TextView
-                android:id="@+id/textView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="30sp" />
+                <TextView
+                    android:id="@+id/text_result"
+                    style="@style/Text.Big"
+                    android:fontFamily="monospace"
+                    android:textIsSelectable="true"
+                    tools:text="5901234123457" />
 
-        </TableRow>
+                <TextView
+                    android:id="@+id/text_status"
+                    style="@style/Text.Badge"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/barcode_status" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/textView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/barcode_line_1" />
-        </TableRow>
+        </LinearLayout>
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        <LinearLayout
+            style="@style/Card">
 
             <TextView
-                android:id="@+id/textView2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/barcode_line_2" />
-        </TableRow>
+                style="@style/CardHeader"
+                android:text="@string/barcode_how" />
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            <LinearLayout
+                style="@style/CardBody">
 
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/barcode_line_3" />
+                <TextView
+                    style="@style/Text"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/barcode_steps" />
 
-        </TableRow>
+            </LinearLayout>
 
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/textView5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="30sp" />
+    </LinearLayout>
 
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/text_status"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@string/barcode_status"
-                android:textAlignment="center"
-                android:textColor="@color/colorPrimaryDark"
-                android:textSize="24sp" />
-        </TableRow>
-    </TableLayout>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="104dp">
-
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/text_result"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:textSize="24sp" />
-</LinearLayout>
+</ScrollView>

@@ -1,6 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of the Brady design system, light theme. The dark theme is in values-night -->
 <resources>
-    <color name="colorPrimary">#3f51b5</color>
-    <color name="colorPrimaryDark">#303f9f</color>
-    <color name="colorAccent">#ff4053</color>
+    <color name="brady_navy">#012169</color>
+    <color name="brady_navy_tint">#DCE9F4</color>
+    <color name="header_bg">#012169</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_soft">#FCFCFC</color>
+    <color name="page_bg">#F4F5F7</color>
+    <color name="border_subtle">#E2E4E9</color>
+    <color name="fg_primary">#1A1A2E</color>
+    <color name="fg_secondary">#5A5F72</color>
+    <color name="fg_disabled">#BBBCBC</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="code_bg">#F0F0F0</color>
+    <color name="danger">#DC3545</color>
+    <color name="success_soft_bg">#ECFDF5</color>
+    <color name="success_soft_fg">#065F46</color>
+    <color name="success_soft_bd">#A7F3D0</color>
+    <color name="warning_soft_bg">#FFFBEB</color>
+    <color name="warning_soft_fg">#92400E</color>
+    <color name="warning_soft_bd">#FDE68A</color>
+    <color name="danger_soft_bg">#FEF2F2</color>
+    <color name="danger_soft_fg">#991B1B</color>
+    <color name="danger_soft_bd">#FECACA</color>
+    <color name="info_soft_bg">#EFF6FF</color>
+    <color name="info_soft_fg">#1E40AF</color>
+    <color name="info_soft_bd">#BFDBFE</color>
+    <!-- The same in both themes -->
+    <color name="device_list_accent">#7AA0E8</color>
 </resources>

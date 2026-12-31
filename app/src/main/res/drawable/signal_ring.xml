@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ring shaped progress bar of the Trace screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape
+            android:innerRadius="46dp"
+            android:shape="ring"
+            android:thickness="12dp"
+            android:useLevel="false">
+            <solid android:color="@color/brady_navy_tint" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="-90" android:toDegrees="-90">
+        <shape
+            android:innerRadius="46dp"
+            android:shape="ring"
+            android:thickness="12dp"
+            android:useLevel="true">
+            <solid android:color="@color/brady_navy" />
+        </shape>
+        </rotate>
+    </item>
+</layer-list>
