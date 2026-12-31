@@ -20,5 +20,4 @@ Go trough these steps to learn how to create Android studio project with reader 
 * Nordic ID RFID Demo for android repository [nur_tools_rfiddemo_android](https://github.com/NordicID/nur_tools_rfiddemo_android)
 * NurApi Android source [nur_nurapi_android](https://github.com/NordicID/nur_nurapi_android)
 * Development kit [nur_sdk](https://github.com/NordicID/nur_sdk) with latest [java doc and libraries]( https://github.com/NordicID/nur_sdk/tree/master/java)
-* [Tag Data Translation java library](TDTLib)
-* [Nordic ID Smart Pair library](NurSmartPair)
+* [Nordic ID Java and Android libraries](https://github.com/NordicID/nur_sdk/tree/master/java) used by this sample, with release notes

@@ -1,1 +1,1 @@
-include ':app', ':NurApiAndroid', ':NurSmartPair', ':NurDeviceUpdate', ':NiduLib'
+include ':app'

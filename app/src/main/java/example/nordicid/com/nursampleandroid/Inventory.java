@@ -272,9 +272,9 @@ public class Inventory extends Activity {
                                 try {
                                     //Check if tag is GS1 coded. Exception fired if not and plain EPC shown.
                                     //This is TDT (TagDataTranslation) library feature.
-                                    EPCTagEngine engine = new EPCTagEngine(tag.getEpcString());
+                                    EpcTagEngine engine = EpcTagEngine.decode(tag.getEpcString());
                                     //Looks like it is GS1 coded, show pure Identity URI
-                                    String gs = engine.buildPureIdentityURI();
+                                    String gs = engine.buildPureIdentityUri();
                                     mUiResultMsg = "GS1 coded tag!";
                                     mUiEpcMsg = gs;
                                 } catch (Exception ex) {

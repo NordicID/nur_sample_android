@@ -6,7 +6,6 @@ import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.nordicid.nuraccessory.*;
 import com.nordicid.nurapi.*;
 
 /**
@@ -88,6 +87,9 @@ public class Barcode extends Activity {
         });
     }
 
+    /**
+     * Barcode result handling
+     */
     private AccBarcodeResultListener mBarcodeResult = new AccBarcodeResultListener() {
         @Override
         public void onBarcodeResult(AccBarcodeResult accBarcodeResult) {
@@ -114,60 +116,6 @@ public class Barcode extends Activity {
             else {
                 //Barcode scan success. Show result on the screen.
                 mUiResultText = accBarcodeResult.strBarcode;
-                mUiStatusText = "Waiting trigger...";
-                Beeper.beep(Beeper.BEEP_100MS); //Beep on phone
-
-                try {
-                    mAccExt.beepAsync(100); //Beep on device
-                    if (mAccExt.getConfig().hasVibrator()) {
-                        //Device has vibra so vibrate.
-                        mAccExt.vibrate(200);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    mToastLong = "Error! " + ex.getMessage();
-                }
-
-                mScanning=false;
-            }
-
-            showOnUI();
-        }
-    };
-
-    /**
-     * Barcode result handling
-     */
-    private AccessoryBarcodeResultListener mResultListener = new AccessoryBarcodeResultListener()
-    {
-        @Override
-        public void onBarcodeResult(AccessoryBarcodeResult result) {
-
-            Log.i(TAG, "BarcodeResult " + result.strBarcode);
-
-            if (result.status == NurApiErrors.NO_TAG) {
-                mUiStatusText="No barcode found";
-                Beeper.beep(Beeper.FAIL);
-                mScanning=false;
-            }
-            else if (result.status == NurApiErrors.NOT_READY) {
-                mUiStatusText = "Cancelled";
-            }
-            else if (result.status == NurApiErrors.HW_MISMATCH) {
-                //This reader does'nt support imager.
-                mUiStatusText = "No hardware found";
-                Beeper.beep(Beeper.FAIL);
-                mScanning=false;
-            }
-            else if (result.status != NurApiErrors.NUR_SUCCESS) {
-                mUiStatusText = "Error: " + result.status;
-                Beeper.beep(Beeper.FAIL);
-                mScanning=false;
-            }
-            else {
-                //Barcode scan success. Show result on the screen.
-                mUiResultText = result.strBarcode;
                 mUiStatusText = "Waiting trigger...";
                 Beeper.beep(Beeper.BEEP_100MS); //Beep on phone
 
