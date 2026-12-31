@@ -34,7 +34,15 @@ dependencies {
     implementation 'no.nordicsemi.android:dfu:2.5.0' // always needed with nurupdate
 }
 ````
-4. Sync the project with Gradle files  
+4. If you added **nurupdate**, add these permissions to `app/src/main/AndroidManifest.xml`. The firmware update of older accessories runs in a foreground service. The libraries do not add these permissions for you.  
+````
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    ...
+</manifest>
+````
+5. Sync the project with Gradle files  
 ### Modify activity  
 1. Open text view of activity_main.xml  
 2. Add row: "android:id="@+id/id_hello_nur" after <TextView row  
@@ -62,4 +70,4 @@ In your app declare the API instance and the accessory extension. The latter tak
 private NurApi mApi = new NurApi();  
 private AccessoryExtension mExtension = new AccessoryExtension(mApi);  
 ````  
-Next: [Event listener](2_EventListener.md) Add event listener for receiving events from NurApi.
+Next: [Event listener](2_EventListener.md) Add event listener for receiving events from NurApi.
