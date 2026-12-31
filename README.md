@@ -8,7 +8,7 @@ This repository contains Android application project where demonstrating basic f
 - Tag Write
 - Tag Trace 
 
-You can download installation packet (APK) of this sample application into your phone from NurSampleAndroid/app/release/.
+You can download installation packet (APK) of this sample application into your phone from `app/release/`.
 These simple samples will help you to develop your own Android app to communicate with Nordic ID devices and build sophisticate data collection applications.
 ## Creating the Android Studio project
 Go trough these steps to learn how to create Android studio project with reader connectivity.
